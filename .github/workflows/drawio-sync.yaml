@@ -33,11 +33,20 @@ jobs:
   drawio-sync:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: write-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_WRITE_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_WRITE_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: swift-toolbox
+          permission-contents: write
+
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # zizmor: ignore[artipacked] git-auto-commit-action pushes with the persisted token.
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ steps.write-token.outputs.token }}
 
       - name: Export drawio diagrams as png files
         uses: rlespinasse/drawio-export-action@711aa4f0ebbee18099c3ed8911819128b23eee21 # v2.54.1

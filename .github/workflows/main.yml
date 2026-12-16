@@ -178,6 +178,15 @@ jobs:
     needs: [checks, backend_bench]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: write-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_WRITE_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_WRITE_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: swift-toolbox-ci
+          permission-actions: write
+
       - shell: bash
         if: github.event_name == 'push' && contains(github.ref, 'refs/tags')
         run: echo "SHOULD_RELEASE=true" >> $GITHUB_ENV
@@ -199,7 +208,7 @@ jobs:
             "version": "${{ env.VERSION }}",
             "pr_number": "${{ github.event.number }}"
             }
-          github_token: ${{ secrets.GH_TOKEN }}
+          github_token: ${{ steps.write-token.outputs.token }}
           propagate_failure: true
           wait_workflow: true
           trigger_workflow: true

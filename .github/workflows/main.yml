@@ -64,7 +64,8 @@ jobs:
               sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure* || true
               sudo apt-get update && sudo apt-get install -y capnproto libudev-dev libssl-dev
           elif [ "$RUNNER_OS" == "macOS" ]; then
-              brew install capnp llvm
+              # The rust-cargo-make action only installs x86_64 on macOS, which runs the build under Rosetta.
+              brew install capnp cargo-make llvm
           elif [ "$RUNNER_OS" == "Windows" ]; then
               choco install -y capnproto
               echo "LIBCLANG_PATH=${{ env.LIBCLANG_PATH_WIN }}" >> $GITHUB_ENV
@@ -84,6 +85,7 @@ jobs:
           key: ${{ secrets.CACHE_VERSION }}
 
       - uses: davidB/rust-cargo-make@eb4338cc4e8145107109b722ee749f23e61455f0 # v1.17.0
+        if: runner.os != 'macOS'
 
       - name: Cache pip
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

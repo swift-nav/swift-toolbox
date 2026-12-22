@@ -38,6 +38,7 @@ jobs:
         with:
           # zizmor: ignore[artipacked] git-auto-commit-action pushes with the persisted token.
           token: ${{ secrets.GH_TOKEN }}
+          fetch-depth: 0
 
       - name: Export drawio diagrams as png files
         uses: rlespinasse/drawio-export-action@711aa4f0ebbee18099c3ed8911819128b23eee21 # v2.54.1

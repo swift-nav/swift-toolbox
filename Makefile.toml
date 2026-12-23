@@ -553,7 +553,7 @@ if eq ${os} mac
   cd py311-dist
   echo "START OF QTWEBENGINE TRANSLATIONS DISTRIBUTION"
   mkdir ./lib/python3.11/site-packages/PySide6/Qt/translations
-  mv ./lib/python3.11/site-packages/PySide6/Qt/lib/QtWebEngineCore.framework/Resources/qtwebengine_locales ./lib/python3.11/site-packages/PySide6/Qt/translations
+  mv ./lib/python3.11/site-packages/PySide6/Qt/lib/QtWebEngineCore.framework/Resources/qtwebengine_locales ./lib/python3.11/site-packages/PySide6/Qt/translations/
 
   echo "START OF QTWEBENGINE RESOURCE DISTRIBUTION"
   mkdir ./lib/python3.11/site-packages/PySide6/Qt/resources

@@ -94,6 +94,8 @@ CARGO_MAKE_TOOL_PROJECT_NAME = "swift-console-tools"
 # Allow CMake 4.x to configure old vendored libraries (e.g. swiftnav-sys) whose
 # CMakeLists.txt still declares cmake_minimum_required < 3.5.
 CMAKE_POLICY_VERSION_MINIMUM = "3.5"
+# swiftnav-sys 0.8.3 builds with -Werror and fails this check on Xcode 26. Remove once sbp no longer needs it.
+CFLAGS_aarch64_apple_darwin = "-Wno-error=unterminated-string-initialization"
 
 [env.'release+mac_intel']
 CARGO_MAKE_RELEASE_FLOW_TARGET = "x86_64-apple-darwin"
